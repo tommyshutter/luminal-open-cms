@@ -1,0 +1,33 @@
+{
+  "name": "Comments",
+  "version": "1.0.0",
+  "description": "Member comments anywhere: [[comments allow=\"member-only\"]] on any page, stack or block, and an automatic thread under every article. Members sign in with an emailed 6-digit code (subscribers only). Threaded replies, reply emails with one-click unsubscribe, antispam (honeypot, time trap, rate limits, link and content rules, first comment held) and one moderation queue. Uses BlogManager's reader and comment engine (one store, one identity); no hub or outside service.",
+  "author": "Luminal CMS (reader and comment engine by Tim Morgan & Morphient AI, in BlogManager). Developed for & licensed to Brightborn Group for Luminal CMS by Tim Morgan & Morphient AI",
+  "entry_point": "Comments.php",
+  "api_endpoint": "api.php",
+  "requires_data_dirs": [
+    "Comments"
+  ],
+  "menu_entry": {
+    "key": "Comments",
+    "title": "COMMENTS",
+    "href": "Comments.php",
+    "role": "staff",
+    "order": 23,
+    "icon": "💬"
+  },
+  "menu_group": "content",
+  "dependencies": [
+    "BlogManager"
+  ],
+  "permissions": {
+    "admin": [
+      "read",
+      "write"
+    ],
+    "staff": [
+      "read",
+      "moderate"
+    ]
+  }
+}

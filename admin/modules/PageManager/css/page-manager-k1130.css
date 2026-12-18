@@ -1,0 +1,377 @@
+/* ==========================================================================
+   Page Manager editor: tidier top tools, a phone layout
+   in a refreshed style, and a collapsible
+   Insert Explorer that folds out of the way of the editor.
+
+   Loaded AFTER page-manager-inline.css + page-manager-edit.css, so these
+   rules win on equal specificity. No element is removed: every control keeps
+   its id, its order and its handler; only layout and look change here.
+   Phone = max-width 720px. Desktop/tablet rules are the first block.
+   ========================================================================== */
+
+/* ── 0. Restore the Insert Explorer sidebar's flex column ─────────────────
+   page-manager-inline.css carries a stray "</style>" token right before its
+   ".pm-modal-sidebar { display:flex; flex-direction:column }" rule, so that
+   rule never applied: the sidebar stayed a block scroller and the explorer
+   iframe was pinned to calc(100vh - 230px), giving two scrollbars.         */
+.pm-modal-sidebar { display: flex; flex-direction: column; overflow: hidden; }
+.pm-modal-sidebar .pm-insert-explorer { flex: 1 1 auto; min-height: 0; margin: 0; }
+.pm-modal-sidebar .pm-insert-explorer-wrap { flex: 1 1 auto; min-height: 0; }
+.pm-modal-sidebar .pm-insert-explorer-wrap .pm-media-browser-iframe { height: auto; min-height: 0; }
+
+/* ── 1. Mode banner: same words, same contrast, a third of the height ───── */
+.pm-edit-mode-bar {
+    font-size: 1rem; letter-spacing: 8px; font-weight: 400; padding: 8px 14px;
+    background: linear-gradient(180deg, #0d0d12, #0a0a0e);
+}
+
+/* ── 2. Title strip ─────────────────────────────────────────────────────── */
+.pm-edit-modal-header { padding: 8px 14px; gap: 14px; background: #101015; border-bottom: 1px solid #22222b; }
+.pm-edit-modal-header input[type="text"]#edit-page-title {
+    height: 36px; box-sizing: border-box; border-radius: 8px; border-color: #2c2c36; background: #07070a;
+}
+.pm-edit-modal-header-btns { gap: 6px; }
+.pm-edit-modal-header-btns .pm-btn {
+    height: 34px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px;
+    padding: 0 14px; border-radius: 8px; font-size: .74rem; font-weight: 700; letter-spacing: .03em;
+}
+.pm-edit-modal-header-btns .pm-btn-save { box-shadow: 0 2px 10px rgba(178,34,34,.35); }
+.pm-edit-modal-header-btns .pm-btn-view { background: #23232c; border: 1px solid #34343f; }
+/* View is an <a> whose display the editor sets inline (inline-block / none): centre its label by line-height */
+.pm-edit-modal-header-btns #edit-btn-view { line-height: 32px; }
+.pm-edit-modal-header-btns .pm-edit-close {
+    width: 34px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 8px; font-size: 1.35rem; border-color: #3a3a44;
+}
+/* AutoSave status sits in the strip beside Save while the editor is open
+   (page-manager-k1130.js moves it in and back out): it no longer covers Delete / Close. */
+.pm-edit-modal-header-btns #pm-autosave-badge {
+    position: static; top: auto; right: auto; pointer-events: none;
+    height: 26px; display: inline-flex; align-items: center; padding: 0 10px; margin-right: 4px;
+    font-size: .64rem; letter-spacing: .04em; white-space: nowrap;
+}
+
+/* ── 3. Tool bar: one family of buttons, three quiet groups ──────────────
+   Order is unchanged (Right Column beside Edit Right Col; CSS &
+   JS right of Swap; Page Styles / Article Meta right of CSS & JS). Each
+   button keeps its colour as an accent on its icon and on its active fill. */
+.pm-drawer-bar { gap: 8px 14px; padding: 8px 14px; background: #0c0c11; border-bottom: 1px solid #1d1d25; }
+.pm-action-btns, .pm-util-btns { gap: 6px; align-items: center; }
+.pm-util-btns { padding-left: 14px; border-left: 1px solid #23232c; }
+.pm-drawer-bar .pm-toolbar-btn,
+.pm-drawer-bar .pm-drawer-trig {
+    height: 32px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 7px;
+    padding: 0 12px; border-radius: 8px; font: 600 .72rem/1 system-ui, -apple-system, sans-serif;
+    letter-spacing: .01em; text-transform: none; white-space: nowrap;
+    background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.11); color: #d5d9e2;
+    box-shadow: none; transition: background .15s, border-color .15s, color .15s;
+}
+.pm-drawer-bar .pm-toolbar-btn:hover,
+.pm-drawer-bar .pm-drawer-trig:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.26); color: #fff; }
+.pm-drawer-bar .pm-toolbar-btn i, .pm-drawer-bar .pm-drawer-trig i { font-size: .8rem; opacity: 1; }
+/* icon accents (the old per-button colours) */
+.pm-action-btns #edit-btn-left i, .pm-action-btns #edit-btn-right i { color: #ffc30a; }
+.pm-drawer-bar .swap-btn i     { color: #fb923c; }
+.pm-drawer-bar .css-btn i      { color: #a78bfa; }
+.pm-drawer-bar .pm-drawer-trig i { color: #fcd34d; }
+.pm-drawer-bar .ai-btn i       { color: #818cf8; }
+.pm-drawer-bar .versions-btn i { color: #fbbf24; }
+.pm-drawer-bar .md-btn i       { color: #34d399; }
+.pm-drawer-bar .home-btn i     { color: #4ade80; }
+.pm-drawer-bar .menu-btn i     { color: #60a5fa; }
+/* Edit Left / Right stay the gold primaries */
+.pm-action-btns #edit-btn-left, .pm-action-btns #edit-btn-right { border-color: rgba(255,195,10,.55); color: #ffd659; background: rgba(255,195,10,.06); }
+.pm-action-btns #edit-btn-left:hover, .pm-action-btns #edit-btn-right:hover { background: rgba(255,195,10,.16); color: #fff; border-color: #ffc30a; }
+/* active states (unchanged meaning: which column / drawer / pane is open) */
+.pm-action-btns #edit-btn-left.active, .pm-action-btns #edit-btn-right.active { background: #ffc30a; color: #000; border-color: #ffc30a; }
+.pm-action-btns #edit-btn-left.active i, .pm-action-btns #edit-btn-right.active i { color: #000; }
+.pm-drawer-bar .css-btn.active { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.pm-drawer-bar .ai-btn.active  { background: linear-gradient(135deg,#6366f1,#8b5cf6); border-color: #6366f1; color: #fff; }
+.pm-drawer-bar .md-btn.active  { background: #059669; border-color: #059669; color: #fff; }
+.pm-drawer-bar .pm-toolbar-btn.active i, .pm-drawer-bar .pm-drawer-trig.active i { color: inherit; }
+.pm-drawer-bar .pm-drawer-trig.active { background: rgba(255,195,10,.14); border-color: #ffc30a; color: #ffc30a; box-shadow: 0 0 0 1px rgba(255,195,10,.18); }
+.pm-drawer-bar .pm-toolbar-btn.disabled { opacity: .4; }
+.pm-drawer-bar .pm-toolbar-btn:focus-visible, .pm-drawer-bar .pm-drawer-trig:focus-visible,
+.pm-edit-modal-header-btns .pm-btn:focus-visible, .pm-edit-close:focus-visible { outline: 2px solid #ffc30a; outline-offset: 2px; }
+/* the Layout toggle exists for phones only */
+.pm-k-layout-btn { display: none !important; }
+
+/* Back to Preview: page-manager-inline.css hides .back-btn outright (display:none), and the editor only ever
+   clears or sets the inline display, so the button never showed and there was no way back to the preview
+   except closing. Shown here; the editor's inline display:none (preview mode) still hides it. */
+.pm-primary-bar .pm-toolbar-btn.back-btn { display: inline-flex; align-items: center; gap: 6px; }
+/* the bar itself only takes room while it has the button to show */
+.pm-primary-bar:has(> #edit-btn-back[style*="display: none"]) { display: none; }
+/* Back to Preview bar — slimmer */
+.pm-primary-bar { padding: 6px 14px; }
+.pm-primary-bar .back-btn { height: 30px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; font-size: .72rem; text-transform: none; font-weight: 600; }
+
+/* ── 4. Insert Explorer header = collapse toggle ───────────────────────── */
+.pm-insert-explorer { border-radius: 10px; border-color: #1f2330; background: #0a0d14; }
+.pm-ie-head { min-height: 40px; box-sizing: border-box; padding: 0 10px 0 12px; background: linear-gradient(180deg, #141824, #0f121b); border-bottom: 1px solid #1f2330; }
+.pm-ie-head:hover { background: linear-gradient(180deg, #181d2b, #11151f); }
+.pm-ie-head:focus-visible { outline: 2px solid #f59e0b; outline-offset: -2px; }
+.pm-ie-head span { letter-spacing: .08em; }
+.pm-ie-head .pm-ie-state { flex: 0 0 auto; color: #8b93a7; font: 600 .66rem system-ui; letter-spacing: .02em; text-transform: none; }
+.pm-ie-head .pm-ie-chev { color: #8b93a7; font-size: .72rem; transition: transform .2s ease; }
+
+/* Desktop: collapsed = a 44px rail with the label running down it */
+@media (min-width: 721px) {
+    .pm-modal-sidebar.pm-ie-collapsed { width: 44px !important; min-width: 44px; padding: 6px 4px; box-sizing: border-box; }
+    .pm-modal-sidebar.pm-ie-collapsed + .pm-sidebar-resizer { display: none; }
+    .pm-modal-sidebar.pm-ie-collapsed .pm-insert-explorer-wrap { display: none; }
+    .pm-modal-sidebar.pm-ie-collapsed .pm-ie-head {
+        flex-direction: column; justify-content: flex-start; gap: 12px; height: 100%; padding: 12px 0; border-bottom: 0;
+    }
+    .pm-modal-sidebar.pm-ie-collapsed .pm-ie-head span:not(.pm-ie-state) { writing-mode: vertical-rl; transform: rotate(180deg); flex: 0 0 auto; }
+    .pm-modal-sidebar.pm-ie-collapsed .pm-ie-head .pm-ie-state { display: none; }
+    .pm-modal-sidebar.pm-ie-collapsed .pm-ie-chev { transform: rotate(180deg); order: -1; }
+}
+
+/* controls added by page-manager-k1130.js: More + Done are phone-only */
+.pm-k-more, .pm-k-break, .pm-k-ht-more, .pm-k-ht-break, .pm-k-done { display: none; }
+.pm-k-expand { white-space: nowrap; }
+/* Expand / Collapse: the editing box takes the whole editor — title strip
+   buttons stay, everything else steps aside until Collapse. The modal's own corner still stretches it. */
+.pm-edit-modal.pm-k-expanded .pm-edit-mode-bar,
+.pm-edit-modal.pm-k-expanded .pm-th-layout,
+.pm-edit-modal.pm-k-expanded .pm-drawer-bar,
+.pm-edit-modal.pm-k-expanded .pm-drawers,
+.pm-edit-modal.pm-k-expanded .pm-primary-bar,
+.pm-edit-modal.pm-k-expanded #edit-sidebar,
+.pm-edit-modal.pm-k-expanded #edit-sidebar + .pm-sidebar-resizer { display: none !important; }
+.pm-edit-modal.pm-k-expanded .pm-k-expand { background: rgba(56,189,248,.16); border-color: #38bdf8; color: #7dd3fc; }
+
+/* ==========================================================================
+   PHONE (≤ 720px) pattern: full-screen editor, one slim title strip,
+   ONE row of icon tools that scrolls sideways, and the Insert Explorer folded
+   to a bar that opens as a bottom sheet over the editor.
+   ========================================================================== */
+@media (max-width: 720px) {
+    /* The page list's Home Page picker sized itself to its longest page title (939px on a
+       390px phone), so the whole admin page laid out zoomed-out and the editor overlay
+       (position:fixed; inset:0) came up 939px wide. Keep it inside the screen. */
+    .pm-home-selector { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+    .pm-home-selector select { min-width: 0; max-width: 100%; flex: 1 1 0; text-overflow: ellipsis; }
+
+    /* full screen, no desktop minimums (min-width:620px was what made phones zoom out) */
+    .pm-edit-overlay { padding: 0; }
+    .pm-edit-overlay .pm-edit-modal {
+        width: 100vw; max-width: 100vw; min-width: 0; height: 100vh; height: 100dvh; max-height: none; min-height: 0;
+        resize: none; border: 0; border-radius: 0;
+    }
+    .pm-edit-mode-bar { font-size: .72rem; letter-spacing: 5px; padding: 6px 10px; font-weight: 600; }
+
+    /* Title strip: [ title ............ ][×] then [Save][View][Delete] · AutoSave */
+    .pm-edit-modal-header { gap: 6px; padding: 8px 10px; flex-wrap: wrap; }
+    .pm-edit-modal-header-btns { display: contents; }
+    .pm-edit-modal-header input[type="text"]#edit-page-title { order: 1; flex: 1 1 calc(100% - 52px); width: auto; max-width: none; min-width: 0; height: 40px; font-size: 16px; }
+    .pm-edit-modal-header-btns .pm-edit-close { order: 2; width: 40px; height: 40px; flex: 0 0 40px; }
+    .pm-edit-modal-header-btns .pm-btn { order: 3; height: 38px; padding: 0 14px; font-size: .74rem; }
+    .pm-edit-modal-header-btns #edit-btn-view { line-height: 36px; }
+    /* Delete shows as its icon on phones (named by title / aria-label), so Save · View · Delete · AutoSave share one row */
+    .pm-edit-modal-header-btns #edit-btn-delete { font-size: 0; width: 40px; padding: 0; justify-content: center; }
+    .pm-edit-modal-header-btns #edit-btn-delete i { font-size: 15px; }
+    .pm-edit-modal-header-btns #pm-autosave-badge { font-size: .6rem; padding: 0 8px; }
+    .pm-edit-modal-header-btns #pm-autosave-badge { order: 4; margin-left: auto; }
+    .pm-edit-modal-header .pm-th-layout { order: 5; flex: 1 1 100%; gap: 8px; padding: 8px 2px 2px; border-top: 1px solid #22222b; display: none; }
+    .pm-edit-modal.pm-k-layout-open .pm-edit-modal-header .pm-th-layout { display: flex; }
+    .pm-th-layout input[type="range"] { flex: 1 1 120px; }
+
+    /* pattern (the Blog editor): ONE row of small icon buttons that fits the screen, no sideways
+       scroll, no labels (each keeps its name as title / aria-label); the least-used wait behind "More",
+       which opens a second row in place. Order unchanged. page-manager-k1130.js adds More + data-more. */
+    .pm-drawer-bar { flex-wrap: wrap; gap: 4px 2px; padding: 5px 6px; align-items: center; }
+    .pm-action-btns, .pm-util-btns { display: contents; }
+    .pm-drawer-bar .pm-toolbar-btn,
+    .pm-drawer-bar .pm-drawer-trig,
+    .pm-drawer-bar .pm-k-more {
+        order: 1; flex: 1 1 0; min-width: 0; max-width: 46px; height: 36px; padding: 0; justify-content: center; gap: 0;
+        font-size: 0; border-radius: 8px; background: transparent; border-color: transparent;
+    }
+    .pm-drawer-bar .pm-toolbar-btn i, .pm-drawer-bar .pm-drawer-trig i, .pm-drawer-bar .pm-k-more i { font-size: 17px; }
+    .pm-drawer-bar [data-more] { order: 4; display: none !important; }
+    .pm-drawer-bar .pm-k-more { order: 2; display: inline-flex; color: #cbd5e1; }
+    .pm-drawer-bar .pm-k-break { order: 3; flex: 0 0 100%; height: 0; display: none; }
+    .pm-edit-modal.pm-k-more-open .pm-drawer-bar [data-more] { display: inline-flex !important; }
+    .pm-edit-modal.pm-k-more-open .pm-drawer-bar [data-more][hidden] { display: none !important; }
+    .pm-edit-modal.pm-k-more-open .pm-drawer-bar .pm-k-break { display: block; }
+    .pm-edit-modal.pm-k-more-open .pm-drawer-bar .pm-k-more { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.22); }
+    .pm-action-btns #edit-btn-left, .pm-action-btns #edit-btn-right { background: transparent; border-color: rgba(255,195,10,.35); }
+    .pm-k-layout-btn { display: inline-flex !important; }
+    .pm-edit-modal.pm-k-layout-open .pm-k-layout-btn { background: rgba(255,195,10,.14); border-color: #ffc30a; color: #ffc30a; }
+    /* article mode: the Article Meta trigger is on the first row (CSS & JS is not offered for articles) */
+    .pm-edit-overlay[data-edit-type="article"] .pm-drawer-bar .pm-drawer-trig.pm-settings-article { display: inline-flex !important; }
+
+    /* drawers: never taller than half the screen on a phone */
+    .pm-drawers { padding: 0 8px; }
+    .pm-drawer.open { max-height: 55vh; overflow-y: auto; margin: 8px 0; }
+    .pm-drawer-inner { padding: 12px; border-radius: 12px; }
+    .pm-art-grid > .pm-art-meta, .pm-art-grid > .pm-art-side { min-width: 0; flex-basis: 100%; }
+    .pm-art-grid > .pm-art-side { flex-direction: column; }
+
+    .pm-primary-bar { padding: 4px 8px; }
+
+    /* Editor pane: Insert Explorer bar on top, editor below */
+    .pm-edit-editor { flex-direction: column; }
+    .pm-edit-editor > .pm-sidebar-resizer, .pm-new-editor-area > .pm-sidebar-resizer { display: none; }
+    .pm-edit-editor > .pm-modal-sidebar, .pm-new-editor-area > .pm-modal-sidebar {
+        width: auto !important; min-width: 0; max-width: none; flex: 0 0 auto; padding: 6px 8px 0; border-right: 0; background: #08080d;
+    }
+    .pm-edit-editor > .pm-modal-main { min-height: 0; }
+
+    /* collapsed (default on phones) = a 44px bar; the explorer itself is folded away */
+    .pm-modal-sidebar.pm-ie-collapsed .pm-insert-explorer-wrap { display: none; }
+    .pm-modal-sidebar .pm-insert-explorer { min-height: 0; }
+    .pm-modal-sidebar .pm-ie-head { min-height: 44px; }
+    .pm-modal-sidebar .pm-ie-chev { transform: rotate(90deg); }          /* ▲ = open the sheet */
+    /* open = a bottom sheet over the editor (no dialog, no popup window) */
+    .pm-modal-sidebar.pm-ie-open .pm-insert-explorer {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 100005; height: 78vh; height: 78dvh;
+        border-radius: 16px 16px 0 0; border: 1px solid #2a3040; border-bottom: 0;
+        box-shadow: 0 -18px 50px rgba(0,0,0,.6); animation: pmIeSheetUp .22s ease-out;
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    .pm-modal-sidebar.pm-ie-open .pm-ie-head { border-radius: 16px 16px 0 0; }
+    .pm-modal-sidebar.pm-ie-open .pm-ie-head::before {               /* grab-handle look */
+        content: ''; position: absolute; left: 50%; top: 5px; width: 38px; height: 4px; margin-left: -19px;
+        border-radius: 2px; background: #3a4154;
+    }
+    .pm-modal-sidebar.pm-ie-open .pm-ie-head { position: relative; }
+    .pm-modal-sidebar.pm-ie-open .pm-ie-chev { transform: rotate(-90deg); }   /* ▼ = close */
+    .pm-modal-sidebar.pm-ie-open .pm-insert-explorer-wrap { display: flex; padding: 0; }
+    .pm-modal-sidebar.pm-ie-open .pm-media-browser-iframe { border: 0; border-radius: 0; }
+
+    /* Format bar: ONE row — B I U Format • lists • link clear • WYSIWYG — then More (the
+       second row in place: Pretty, Minify, the mode pill, → HTML Block, the movers, Edit Shortcode,
+       Unwind, Expand) and, while writing, Done. Icon-only; every button keeps its title. */
+    .pm-html-toolbar { flex-wrap: wrap; gap: 4px 2px; padding: 4px 6px; }
+    .pm-html-toolbar > * { order: 1; }
+    .pm-html-toolbar .pm-ht-sep { display: none; }
+    .pm-html-toolbar > .pm-ht-btn:not([data-more]), .pm-html-toolbar > .pm-k-ht-more { flex: 1 1 0; min-width: 0; max-width: 42px; height: 34px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+    .pm-html-toolbar > .pm-ht-select { flex: 0 0 52px; height: 34px; }
+    .pm-html-toolbar .pm-src-lbl { display: none; }
+    .pm-html-toolbar [data-more] { order: 4; display: none !important; }
+    .pm-html-toolbar .pm-k-ht-more { order: 2; }
+    .pm-html-toolbar .pm-k-ht-break { order: 3; flex: 0 0 100%; height: 0; display: none; }
+    .pm-html-toolbar.pm-k-more-open [data-more] { display: inline-flex !important; min-height: 34px; white-space: nowrap; }
+    .pm-html-toolbar.pm-k-more-open [data-more][style*="display: none"] { display: none !important; }   /* block edit hides the movers */
+    .pm-html-toolbar.pm-k-more-open .pm-k-ht-break { display: block; }
+    .pm-html-toolbar.pm-k-more-open .pm-k-ht-more { background: rgba(124,58,237,.2); border-color: #7c3aed; }
+    .pm-html-toolbar .pm-k-done { order: 2; display: none; flex: 0 0 auto; height: 34px; padding: 0 12px; margin-left: 4px; border-radius: 7px;
+        border: 1px solid #2563eb; background: #2563eb; color: #fff; font: 700 .8rem system-ui; cursor: pointer; }
+    .pm-modal-main textarea { font-size: 16px; padding: 12px; }      /* 16px: iOS does not zoom on focus */
+    .pm-sc-target { font-size: .72rem; }
+
+    /* Version history + stack editor fit the phone */
+    .pm-cs-overlay { padding: 0; }
+    .pm-cs-modal { width: 100vw; height: 100dvh; border-radius: 0; border: 0; }
+    .pm-cs-hint { display: none; }
+
+    /* New-page modal (same explorer): full screen, explorer bar on top, the writing box gets the room */
+    .pm-new-overlay { padding: 0; }
+    .pm-new-overlay .pm-new-modal { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: none; border: 0; border-radius: 0; }
+    .pm-new-modal-body { flex: 1 1 auto; min-height: 0; padding: 12px; gap: 10px; }
+    .pm-new-modal-body input[type="text"] { font-size: 16px; }
+    .pm-new-editor-btns .pm-toolbar-btn { padding: 8px 6px; font-size: .7rem; }
+    .pm-new-editor-area { flex-direction: column; flex: 1 1 auto; min-height: 0; height: auto; }
+    .pm-new-editor-area > .pm-modal-sidebar { height: auto; }
+    .pm-new-editor-area > .pm-modal-main { flex: 1 1 auto; min-height: 260px; height: auto; }
+    /* the AutoSave status (an edit-overlay setting) would sit on this modal's Close: it waits until the modal closes */
+    body:has(.pm-new-overlay.open) > #pm-autosave-badge { display: none; }
+}
+/* The admin A−/A+ text-size control (AdminThemes, fixed top-right, topmost) sat on the
+   editor's Close / Delete on phones: while the editor is open it moves to the bottom-left
+   corner, and steps aside while the Insert Explorer sheet is up. Desktop is unchanged. */
+@media (max-width: 720px) {
+    body:has(.pm-edit-overlay.open) #admin-fscale-quick,
+    body:has(.pm-new-overlay.open) #admin-fscale-quick { top: auto; bottom: 4px; left: 6px; right: auto; transform: scale(.9); transform-origin: left bottom; }
+    body:has(.pm-modal-sidebar.pm-ie-open) #admin-fscale-quick { display: none; }
+}
+/* the scrim behind the open sheet (page-manager-k1130.js puts one inside each explorer sidebar, so it shares
+   the sheet's stacking context and sits under it) */
+.pm-ie-scrim { display: none; }
+@media (max-width: 720px) {
+    .pm-ie-scrim.on { display: block; position: fixed; inset: 0; z-index: 100004; background: rgba(0,0,0,.55); }
+
+    /* in-place questions / fields / messages inside the one-row bars get a full row of their own, readable
+       text (the icon buttons are font-size:0), and "Processing…" shows on an icon button too */
+    .pm-drawer-bar .ipui-ask, .pm-drawer-bar .ipui-in, .pm-drawer-bar .ipui-msg,
+    .pm-html-toolbar .ipui-ask, .pm-html-toolbar .ipui-in, .pm-html-toolbar .ipui-msg,
+    .pm-edit-modal-header-btns .ipui-ask, .pm-edit-modal-header-btns .ipui-in, .pm-edit-modal-header-btns .ipui-msg {
+        order: 6 !important; flex: 1 1 100%; box-sizing: border-box; font-size: .82rem; color: #e5e7eb; padding: 6px 4px;
+    }
+    .pm-drawer-bar .ipui-in input, .pm-html-toolbar .ipui-in input { flex: 1 1 100%; min-width: 0; font-size: 16px; }
+    .pm-drawer-bar .ipui-busy, .pm-edit-modal-header-btns .ipui-busy { font-size: .66rem !important; width: auto !important; max-width: none !important; padding: 0 8px !important; }
+    /* no helper text on phones: the "Cursor is not inside a shortcode" line goes; the line naming a shortcode stays */
+    .pm-sc-target:has(> .pm-sc-target-none) { display: none !important; }
+}
+@keyframes pmIeSheetUp { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+    .pm-modal-sidebar.pm-ie-open .pm-insert-explorer { animation: none; }
+    .pm-ie-head .pm-ie-chev { transition: none; }
+}
+
+/* ── Writing on a phone: while the column editor has the focus, the editor is sized to
+   what the keyboard leaves (window.visualViewport → --pm-vv-top / --pm-vv-h), the chrome steps aside, the
+   Save strip stays on top and the format bar docks just above the keyboard with Done. Phones only. ── */
+@media (max-width: 720px) {
+    html.pm-writing .pm-edit-overlay.open { top: var(--pm-vv-top, 0px); bottom: auto; height: var(--pm-vv-h, 100dvh); }
+    html.pm-writing .pm-edit-overlay .pm-edit-modal { height: 100%; }
+    html.pm-writing .pm-edit-mode-bar,
+    html.pm-writing #edit-page-title,
+    html.pm-writing .pm-th-layout,
+    html.pm-writing .pm-drawer-bar,
+    html.pm-writing .pm-drawers,
+    html.pm-writing .pm-primary-bar,
+    html.pm-writing #edit-sidebar,
+    html.pm-writing #edit-status,
+    html.pm-writing .pm-edit-modal-header-btns #pm-autosave-badge { display: none !important; }
+    html.pm-writing .pm-edit-modal-header { padding: 4px 8px; }
+    html.pm-writing .pm-edit-modal-header-btns .pm-edit-close { order: 9; margin-left: auto; }
+    html.pm-writing .pm-html-toolbar { order: 9; border-top: 1px solid rgba(255,255,255,.12); border-bottom: 0; background: #11131a; }
+    html.pm-writing .pm-html-toolbar .pm-k-done { display: inline-flex; align-items: center; }
+    html.pm-writing #admin-fscale-quick, html.pm-writing #adminAsideToggle, html.pm-writing #contactFab { display: none !important; }
+}
+
+/* the Edit Left / Edit Right column buttons show a boxed L / R instead of the same pencil, so the two are told apart at a glance (phone especially) */
+.pm-col-mark { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 1.5em; height: 1.5em; padding: 0 .2em; margin-right: .4em; border: 2px solid currentColor; border-radius: 4px; font: 800 .95rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; letter-spacing: 0; vertical-align: middle; }
+.pm-action-btns #edit-btn-left .pm-col-mark, .pm-action-btns #edit-btn-right .pm-col-mark { color: #ffc30a; }
+.pm-action-btns #edit-btn-left.active .pm-col-mark, .pm-action-btns #edit-btn-right.active .pm-col-mark { color: #000; }
+
+/* the AutoSave badge is a tap/click switch (ON <-> OFF), wherever it sits */
+#pm-autosave-badge, .pm-edit-modal-header-btns #pm-autosave-badge { pointer-events: auto; cursor: pointer; font-family: inherit; line-height: 1.2; }
+#pm-autosave-badge:hover { filter: brightness(1.18); }
+#pm-autosave-badge:focus-visible { outline: 2px solid #ffc30a; outline-offset: 2px; }
+#pm-autosave-badge:disabled { cursor: progress; opacity: .8; }
+@media (max-width: 760px) { .pm-edit-modal-header-btns #pm-autosave-badge { min-height: 32px; } }
+
+/* ── "Open images in lightbox" switch under the Insert Explorer header ── */
+.pm-ie-lb { position: relative; display: flex; align-items: center; gap: 8px; flex: 0 0 auto; margin: 0; padding: 7px 12px;
+    border-bottom: 1px solid #1f2330; background: #0d1018; color: #c7cede; font: 600 .74rem/1.2 system-ui, sans-serif;
+    cursor: pointer; user-select: none; }
+.pm-ie-lb-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.pm-ie-lb-track { position: relative; flex: 0 0 auto; width: 30px; height: 16px; border-radius: 999px;
+    background: #2a3040; border: 1px solid #3a4154; transition: background .15s ease, border-color .15s ease; }
+.pm-ie-lb-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 10px; height: 10px; border-radius: 50%;
+    background: #8b93a7; transition: transform .15s ease, background .15s ease; }
+.pm-ie-lb-input:checked + .pm-ie-lb-track { background: #0e5f7a; border-color: #00d2ff; }
+.pm-ie-lb-input:checked + .pm-ie-lb-track::after { transform: translateX(14px); background: #fff; }
+.pm-ie-lb-input:focus-visible + .pm-ie-lb-track { outline: 2px solid #f59e0b; outline-offset: 2px; }
+.pm-modal-sidebar.pm-ie-collapsed .pm-ie-lb { display: none; }   /* folded rail / phone bar: hide with the explorer */
+
+/* Insert Explorer caption row (switch reuses .pm-ie-lb; options show only while the switch is on) */
+.pm-ie-cap { flex: 0 0 auto; }
+.pm-ie-cap-opts { padding: 2px 12px 8px; display: flex; flex-direction: column; gap: 6px; }
+.pm-ie-cap-opts[hidden] { display: none; }
+.pm-ie-cap-text { width: 100%; box-sizing: border-box; font-size: 12px; padding: 4px 6px; }
+.pm-ie-cap-grid { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pm-ie-cap-grid select, .pm-ie-cap-grid input[type=number] { font-size: 12px; padding: 3px 4px; max-width: 100%; }
+.pm-ie-cap-grid input[type=number] { width: 70px; }
+.pm-ie-cap-col { display: inline-flex; align-items: center; gap: 4px; }
+.pm-ie-cap-col input[type=color] { width: 28px; height: 22px; padding: 0; border: 0; background: none; }
+.pm-modal-sidebar.pm-ie-collapsed .pm-ie-cap { display: none; }
+.pm-ie-cap-on { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.pm-ie-cap-on:checked + .pm-ie-lb-track { background: #0e5f7a; border-color: #00d2ff; }
+.pm-ie-cap-on:checked + .pm-ie-lb-track::after { transform: translateX(14px); background: #fff; }
+.pm-ie-cap-on:focus-visible + .pm-ie-lb-track { outline: 2px solid #f59e0b; outline-offset: 2px; }
