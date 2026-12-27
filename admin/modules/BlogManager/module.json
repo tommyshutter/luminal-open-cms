@@ -1,0 +1,30 @@
+{
+  "name": "BlogManager",
+  "version": "2.2.0",
+  "description": "Blog: posts, editor, drafts, scheduling, series and courses, authors, import/export, feed and widgets. [[blog]] page with the hero carousel. Free readers (sign-up and sign-in by email link), comments on posts and podcast episodes, new-post email, linked with the site newsletter. 2.2: threaded replies, reply emails, form antispam, and the engine behind the Comments module ([[comments]] anywhere).",
+  "author": "Luminal CMS; engine ported from SiteBlog 1.1.5 by Tim Morgan (Morphient AI). Developed for & licensed to Brightborn Group for Luminal CMS by Tim Morgan & Morphient AI",
+  "entry_point": "BlogManager.php",
+  "api_endpoint": "blog_api.php",
+  "menu_entry": {
+    "title": "Blog",
+    "href": "BlogManager.php",
+    "key": "BlogManager",
+    "role": "staff",
+    "order": 55,
+    "icon": "📝"
+  },
+  "requires_data_dirs": [
+    "articles",
+    "BlogManager",
+    "BlogManager/posts",
+    "BlogManager/readers",
+    "BlogManager/comments"
+  ],
+  "dependencies": [],
+  "optional": [
+    "ArticlesManager",
+    "Newsletter",
+    "MembershipManager",
+    "PodcastManager"
+  ]
+}

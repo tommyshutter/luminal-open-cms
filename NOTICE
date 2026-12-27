@@ -1,0 +1,32 @@
+Luminal Open CMS
+Copyright 2026 Tom Morgan
+
+This software was originally created by Tom Morgan (https://tommyshutter.com)
+as the Luminal CMS, and released to the community as Luminal Open CMS in 2026.
+
+You are free to use, modify, redistribute, repurpose and rebrand this software,
+including commercially, under the terms of the Apache License 2.0.
+
+If you fork or rebrand it, this NOTICE must travel with your distribution — that
+is the one thing asked in return. Rename the product freely; keep the origin.
+
+Origin author:  Tom Morgan — https://tommyshutter.com
+Original name:  Luminal CMS
+Released as:    Luminal Open CMS, 2026
+
+Third-party components and their licences are listed in THIRD-PARTY-NOTICES.md.
+
+Exception to the Apache License 2.0
+
+These files are Copyright 2026 Morphient AI and are NOT licensed under the Apache License 2.0:
+
+  - admin/modules/BlogManager/js/siteblog-editor.js
+  - admin/modules/BlogManager/siteblog/SiteBlogExport.php
+  - admin/modules/BlogManager/siteblog/SiteBlogFunctions.php
+  - admin/modules/BlogManager/siteblog/SiteBlogImport.php
+  - admin/modules/BlogManager/siteblog/lib/import/ghost.php
+  - admin/modules/BlogManager/siteblog/lib/import/native.php
+  - admin/modules/BlogManager/siteblog/lib/import/substack.php
+  - admin/modules/BlogManager/siteblog/lib/import/wxr.php
+
+Included in Luminal Open by special permission: you may use, change and share this file as part of Luminal Open. No other rights are granted.

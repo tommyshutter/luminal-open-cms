@@ -1,0 +1,69 @@
+/* ui-depth.css - buttons get depth, grid cards get a pinch of shadow, both lift on hover.
+ * Loaded on PUBLIC pages only (header/document_head_assets.php) and only when site-settings.json has
+ * "ui_depth": true (default OFF). Everything is one cascade layer, so ANY unlayered rule wins over it:
+ * admin/data/site-custom.css, a module's own inline styles, and per-page CSS. A module that already
+ * lifts its own cards (store, article showcase, sf/afp cards) keeps its own look.
+ * ONE PLACE TO TUNE: the --lm-depth-* tokens below; a site can override them in site-custom.css.
+ * Not touched: icon-only/round buttons, text links, nav/menu, carousels' slide cards, video players,
+ * iframes, fixed/sticky elements, and admin (which does not load this file). */
+@layer lm-depth {
+  :root {
+    --lm-depth-dur: .16s;
+    --lm-depth-ease: cubic-bezier(.2,.7,.3,1);
+    /* buttons */
+    --lm-depth-btn-shadow: 0 1px 2px rgba(0,0,0,.34), 0 3px 8px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.16);
+    --lm-depth-btn-shadow-hover: 0 6px 14px rgba(0,0,0,.36), 0 2px 4px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.20);
+    --lm-depth-btn-shadow-press: 0 0 1px rgba(0,0,0,.3), inset 0 2px 4px rgba(0,0,0,.30);
+    --lm-depth-btn-lift: -1px;
+    --lm-depth-btn-press: 1px;
+    /* grid cards */
+    --lm-depth-card-shadow: 0 1px 3px rgba(0,0,0,.16), 0 4px 14px rgba(0,0,0,.12);
+    --lm-depth-card-shadow-hover: 0 6px 20px rgba(0,0,0,.26), 0 2px 6px rgba(0,0,0,.16);
+    --lm-depth-card-lift: -3px;
+  }
+
+  /* ---- buttons: text/label buttons only ---- */
+  :where(.ms-btn:not(.ms-qty-btn):not(.ms-close), .ri-btn, .ri-cta-btn, .nlw-btn, .contact-submit,
+         .pfs-checkout-btn, .hsl-btn, .btn, .button, a.am-btn, .wp-block-button__link,
+         form input[type="submit"], form button[type="submit"]):where(:not(:disabled):not([aria-disabled="true"])) {
+    box-shadow: var(--lm-depth-btn-shadow);
+    transition: transform var(--lm-depth-dur) var(--lm-depth-ease), box-shadow var(--lm-depth-dur) var(--lm-depth-ease),
+                background-color var(--lm-depth-dur), border-color var(--lm-depth-dur), color var(--lm-depth-dur);
+  }
+  @media (hover: hover) {
+    :where(.ms-btn:not(.ms-qty-btn):not(.ms-close), .ri-btn, .ri-cta-btn, .nlw-btn, .contact-submit,
+           .pfs-checkout-btn, .hsl-btn, .btn, .button, a.am-btn, .wp-block-button__link,
+           form input[type="submit"], form button[type="submit"]):where(:not(:disabled):not([aria-disabled="true"])):hover {
+      box-shadow: var(--lm-depth-btn-shadow-hover);
+      transform: translateY(var(--lm-depth-btn-lift));
+    }
+  }
+  :where(.ms-btn:not(.ms-qty-btn):not(.ms-close), .ri-btn, .ri-cta-btn, .nlw-btn, .contact-submit,
+         .pfs-checkout-btn, .hsl-btn, .btn, .button, a.am-btn, .wp-block-button__link,
+         form input[type="submit"], form button[type="submit"]):where(:not(:disabled):not([aria-disabled="true"])):active {
+    box-shadow: var(--lm-depth-btn-shadow-press);
+    transform: translateY(var(--lm-depth-btn-press));
+  }
+
+  /* ---- grid cards: not carousel slides / feature heroes (they sit in overflow:hidden tracks) ---- */
+  :where(.ms-card, .asx-card--river, a.am-card, .afp-card, .sf-card, .pcr-card, .ri-card, .ri-story-card, .gm-gcard) {
+    box-shadow: var(--lm-depth-card-shadow);
+    transition: transform var(--lm-depth-dur) var(--lm-depth-ease), box-shadow var(--lm-depth-dur) var(--lm-depth-ease);
+  }
+  @media (hover: hover) {
+    :where(.ms-card, .asx-card--river, a.am-card, .afp-card, .sf-card, .pcr-card, .ri-card, .ri-story-card, .gm-gcard):hover {
+      box-shadow: var(--lm-depth-card-shadow-hover);
+      transform: translateY(var(--lm-depth-card-lift));
+    }
+  }
+
+  /* keyboard users get the same lift as hover; the focus ring itself is never touched here */
+  :where(.ms-card, .asx-card--river, a.am-card, .afp-card, .sf-card, .pcr-card, .ri-card, .ri-story-card, .gm-gcard):focus-within {
+    box-shadow: var(--lm-depth-card-shadow-hover);
+  }
+
+  /* reduced motion: no movement and no animation; the shadows stay as static depth */
+  @media (prefers-reduced-motion: reduce) {
+    :root { --lm-depth-btn-lift: 0px; --lm-depth-btn-press: 0px; --lm-depth-card-lift: 0px; --lm-depth-dur: 0s; }
+  }
+}

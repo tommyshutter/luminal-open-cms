@@ -1,0 +1,46 @@
+/* Developed for & licensed to Brightborn Group for Luminal CMS by Tim Morgan & Morphient AI */
+/*
+ * Luminal CMS — Comments admin styles
+ * File: /admin/modules/Comments/css/comments-admin.css
+ * Its own solid surface (an admin background picture cannot sink the text), WCAG AA contrast in the default admin
+ * look, Auria dark and Auria light. Scoped under .cmt so the admin themes cannot repaint it.
+ */
+.cmt { --bg:#0f141f; --bg-2:#161d2b; --ink:#f1f5f9; --muted:#c3cad6; --line:#6b7686; --field:#0a0e16; --focus:#93c5fd;
+  --blue:#1d4ed8; --blue-line:#60a5fa; --red:#b91c1c; --red-line:#f87171; --amber:#fbbf24;
+  color:var(--ink); background:var(--bg); border:1px solid #2b3445; border-radius:12px; padding:0 16px 40px; max-width:none; margin:0 auto;
+  box-sizing:border-box; font-size:15px; line-height:1.5; }
+body.light .cmt, body.theme-auria.light .cmt { --bg:#ffffff; --bg-2:#f6f4fc; --ink:#1a1630; --muted:#4a4560; --line:#8a84a8; --field:#ffffff; --focus:#5a4bd6; --amber:#92400e; border-color:#d0cce6; }
+.cmt *, .cmt *::before, .cmt *::after { box-sizing:border-box; }
+.cmt h1, .cmt h2, body.theme-auria .cmt h2 { display:block; background:none !important; color:var(--ink); border:0; padding:0; margin:0 0 10px; }
+.cmt a { color:var(--blue-line); } body.light .cmt a, body.theme-auria.light .cmt a { color:#4c3fc4; }
+.cmt-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; padding:16px 0 8px; }
+.cmt-title { font-size:1.5rem; }
+.cmt-sub, .cmt-hint { color:var(--muted); font-size:.9rem; }
+.cmt-warn { padding:10px 12px; border-left:4px solid var(--amber); background:var(--bg-2); }
+.cmt-tabs { display:flex; flex-wrap:wrap; gap:4px; border-bottom:1px solid var(--line); margin:0 0 14px; }
+.cmt-tabs [role=tab] { min-height:44px; padding:8px 14px; font:inherit; color:var(--muted); background:none; border:0; border-bottom:3px solid transparent; cursor:pointer; }
+.cmt-tabs [role=tab][aria-selected=true] { color:var(--ink); border-bottom-color:var(--blue-line); font-weight:650; }
+.cmt-bar { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:8px 0; }
+.cmt-input { min-height:40px; padding:6px 10px; font:inherit; color:var(--ink); background:var(--field); border:1px solid var(--line); border-radius:8px; max-width:100%; }
+.cmt-input--n { width:6em; }
+textarea.cmt-input { width:100%; display:block; margin-top:4px; }
+.cmt-btn { min-height:40px; padding:6px 14px; font:inherit; font-weight:600; color:var(--ink); background:var(--bg-2); border:1px solid var(--line); border-radius:8px; cursor:pointer; }
+.cmt-btn--primary { background:var(--blue); border-color:var(--blue-line); color:#fff; }
+.cmt-btn--danger { color:var(--red-line); border-color:var(--red-line); background:none; }
+body.light .cmt-btn--danger, body.theme-auria.light .cmt-btn--danger { color:var(--red); border-color:var(--red); }
+.cmt-btn:focus-visible, .cmt-input:focus-visible, .cmt-tabs [role=tab]:focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+.cmt-list { display:grid; gap:10px; }
+.cmt-item { padding:12px 14px; background:var(--bg-2); border:1px solid var(--line); border-radius:10px; overflow-wrap:anywhere; }
+.cmt-item--held { border-left:4px solid var(--amber); }
+.cmt-item header small { color:var(--muted); }
+.cmt-meta { font-size:.88rem; color:var(--muted); margin-top:2px; }
+.cmt-held { color:var(--amber); }
+.cmt-body { margin:8px 0; white-space:pre-wrap; }
+.cmt-form fieldset { border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:0 0 14px; display:grid; gap:10px; }
+.cmt-form legend { padding:0 6px; font-weight:650; }
+.cmt-form label { display:block; }
+.cmt-check { display:flex !important; gap:10px; align-items:flex-start; }
+.cmt-check input { width:20px; height:20px; margin-top:2px; flex:none; }
+.cmt-code { padding:10px 12px; background:var(--field); border:1px solid var(--line); border-radius:8px; overflow:auto; }
+.cmt [data-kind=error] { color:var(--red-line); }
+@media (max-width:600px) { .cmt { padding:0 10px 30px; } .cmt-bar label { flex:1 1 100%; } .cmt-bar select { width:100%; } }

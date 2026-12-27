@@ -1,0 +1,112 @@
+/*
+ * Luminal CMS — Blog (BlogManager 2.0) public post body styles
+ * File: /admin/modules/BlogManager/css/post-body.css
+ *
+ * Developed for & licensed to Brightborn Group for Luminal CMS by Tim Morgan & Morphient AI
+ */
+/* typeset: the public blog post BODY.
+   Scope: .sb-post-body only (the wrapper render.php puts around the post's own HTML), so legacy
+   articles, the author card, series nav and the page chrome are untouched.
+   Rule of the sheet: SHAPE, not LOOK. It sets measure, rhythm, hierarchy and the elements the
+   sites never styled (code, tables, rules, captions); fonts and colours come from each site
+   (body colour inherited; link colour from the site's own --site-header-font-color, or --sb-accent
+   when a theme sets it; tints mixed from currentColor so a light theme works too). Quote rules and
+   list markers keep each site's own colour. No !important: a site theme that pins a value wins. */
+
+.sb-post-body {
+  --sb-link: var(--sb-accent, var(--site-header-font-color, currentColor));
+  --sb-rule: color-mix(in srgb, currentColor 18%, transparent);
+  --sb-tint: color-mix(in srgb, currentColor 7%, transparent);
+  --sb-gap: 1.15em;                       /* the paragraph gap: one rhythm unit */
+  max-width: var(--sb-measure, 37em);     /* ~70 characters of body text (measured: 70-72 on all four) */
+  display: flow-root;                     /* floated images never leak into the author card */
+  contain: inline-size;                   /* nothing inside (wide table, long code line, embed) can widen the page column on a phone */
+  overflow-wrap: break-word;              /* long URLs wrap (break-word, not anywhere: table cells keep whole words) */
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+.sb-post-body > :first-child { margin-top: 0; }
+.sb-post-body > :last-child  { margin-bottom: 0; }
+
+/* Paragraphs, and the dialogue lines (a paragraph that opens with the speaker's name in bold) */
+.sb-post-body p { margin: 0 0 var(--sb-gap); }
+.sb-post-body p > strong:first-child { letter-spacing: .03em; }
+
+/* Heading hierarchy: size steps 1.5 / 1.25 / 1.05, more space above than below so a heading
+   belongs to the text it introduces. */
+.sb-post-body :is(h2, h3, h4) { line-height: 1.25; text-wrap: balance; }
+.sb-post-body h2 { font-size: 1.5em;  margin: 2em 0 .6em; }
+.sb-post-body h3 { font-size: 1.25em; margin: 1.7em 0 .5em; }
+.sb-post-body h4 { font-size: 1.05em; margin: 1.5em 0 .4em; letter-spacing: .01em; }
+.sb-post-body :is(h2, h3, h4) + :is(h3, h4) { margin-top: .6em; }
+
+/* Lists: the bullet hangs in the gutter, the text lines up with the paragraph's own lines */
+.sb-post-body :is(ul, ol) { margin: 0 0 var(--sb-gap); padding-left: 1.35em; color: inherit; }
+.sb-post-body li { margin: 0 0 .4em; padding-left: .2em; }
+.sb-post-body li > :is(ul, ol) { margin: .4em 0 0; }
+
+/* Quotes */
+.sb-post-body blockquote {
+  margin: 1.6em 0; padding: .15em 0 .15em 1.1em;   /* the rule's colour stays the site's */
+  color: inherit; font-style: italic;
+}
+.sb-post-body blockquote p { margin-bottom: .6em; }
+.sb-post-body blockquote > :last-child { margin-bottom: 0; }
+
+/* Code: inline and block. The block scrolls inside itself on a phone. */
+.sb-post-body code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: .88em; padding: .1em .35em; border-radius: 4px; background: var(--sb-tint);
+}
+.sb-post-body pre {
+  margin: 0 0 1.4em; padding: .9em 1.1em; overflow-x: auto;
+  width: 0; min-width: 100%; box-sizing: border-box; /* a long code line must not widen the page column (min-content) */
+  background: var(--sb-tint); border: 1px solid var(--sb-rule); border-radius: 8px;
+  font-size: .9em; line-height: 1.55; white-space: pre; tab-size: 2;
+}
+.sb-post-body pre code { padding: 0; background: none; font-size: 1em; border-radius: 0; }
+
+/* Tables: ruled, left-aligned, and they scroll on their own rather than widening the page */
+.sb-post-body table {
+  display: block; width: max-content; max-width: 100%; overflow-x: auto;
+  margin: 0 0 1.4em; border-collapse: collapse; font-size: .92em; line-height: 1.45;
+}
+.sb-post-body caption { display: block; text-align: left; font-size: .85em; opacity: .75; padding: 0 0 .5em; font-style: italic; }
+.sb-post-body :is(th, td) { padding: .5em 1em .5em 0; border-bottom: 1px solid var(--sb-rule); text-align: left; vertical-align: top; }
+.sb-post-body :is(th, td):last-child { padding-right: 0; }
+.sb-post-body th { font-weight: 600; border-bottom-width: 2px; white-space: nowrap; }
+
+/* Rules, figures, images */
+.sb-post-body hr { border: 0; height: 1px; background: var(--sb-rule); margin: 2.2em 0; }
+.sb-post-body figure { margin: 1.6em 0; }
+.sb-post-body .sb-media figure { margin: 0; }   /* a floated embed keeps its own gutter */
+.sb-post-body figure img { max-width: 100%; height: auto; }
+.sb-post-body figcaption { font-size: .85em; line-height: 1.45; margin-top: .6em; color: inherit; opacity: .72; }
+
+/* Links: the site's accent, a quiet underline that firms up on hover/focus */
+.sb-post-body a {
+  color: var(--sb-link);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+.sb-post-body a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+
+/* ── Single spacing ─────────────────────────
+   Post field "body_spacing": "single" → render.php adds .sb-spacing-single to the wrapper.
+   Paragraphs sit together with a small breath (not a blank line); headings, lists, quotes,
+   code and tables keep their spacing. Shift+Enter (a hard break) is a plain line break inside the
+   paragraph. An empty paragraph (Enter twice) shows as one blank line, the way a typist expects. */
+.sb-post-body.sb-spacing-single { --sb-gap: .3em; }
+.sb-post-body.sb-spacing-single p:empty { min-height: 1lh; }
+.sb-post-body.sb-spacing-single p + :is(ul, ol, blockquote, pre, table, figure, hr) { margin-top: 1.15em; }
+.sb-post-body.sb-spacing-single :is(ul, ol, blockquote, pre, table, figure) + p { margin-top: 1.15em; }
+/* Optional book style: no gap at all, the first line of each following paragraph indented. */
+.sb-post-body.sb-spacing-single.sb-spacing-indent { --sb-gap: 0; }
+.sb-post-body.sb-spacing-single.sb-spacing-indent p + p { text-indent: 1.5em; }
+
+@media (max-width: 600px) {
+  .sb-post-body h2 { font-size: 1.35em; margin-top: 1.7em; }
+  .sb-post-body h3 { font-size: 1.18em; }
+  .sb-post-body blockquote { padding-left: .85em; }
+  .sb-post-body pre { padding: .75em .85em; font-size: .85em; margin-left: 0; margin-right: 0; }
+}
